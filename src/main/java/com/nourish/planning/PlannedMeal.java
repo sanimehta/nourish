@@ -26,6 +26,19 @@ public class PlannedMeal {
     @Column(nullable = false)
     private MealStatus status;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "suggested_meal_id")
+    private Meal suggestedMeal;
+
+    @Column(name = "user_selected", nullable = false)
+    private boolean userSelected = false;
+
+    public Meal getSuggestedMeal() { return suggestedMeal; }
+    public boolean isUserSelected() { return userSelected; }
+    public void setUserSelected(boolean userSelected) { this.userSelected = userSelected; }
+    public void setMeal(Meal meal) { this.meal = meal; }
+
+
     protected PlannedMeal() {}
 
     public PlannedMeal(MealPlan plan, Meal meal, LocalTime time) {
@@ -33,6 +46,7 @@ public class PlannedMeal {
         this.meal = meal;
         this.scheduledTime = time;
         this.status = MealStatus.SCHEDULED;
+        this.suggestedMeal = meal;
     }
 
     public Long getId() { return id; }
