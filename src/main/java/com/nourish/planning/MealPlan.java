@@ -4,6 +4,7 @@ import com.nourish.profile.UserProfile;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import com.nourish.program.DietProgram;
 
 @Entity
 @Table(name = "meal_plans",
@@ -42,4 +43,23 @@ public class MealPlan {
     public UserProfile getProfile() { return profile; }
     public LocalDate getPlanDate() { return planDate; }
     public PlanStatus getStatus() { return status; }
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "program_id")
+    private DietProgram program;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "day_mode", nullable = false)
+    private DayMode dayMode = DayMode.HOME;
+
+    public MealPlan(UserProfile profile, LocalDate planDate, DietProgram program) {
+        this(profile, planDate);
+        this.program = program;
+    }
+
+    public DietProgram getProgram() { return program; }
+    public DayMode getDayMode() { return dayMode; }
+    public void setDayMode(DayMode dayMode) { this.dayMode = dayMode; }
+    public void setStatus(PlanStatus status) { this.status = status; }
+
 }

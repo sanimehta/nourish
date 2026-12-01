@@ -31,6 +31,15 @@ public class Meal {
     @Column(name = "estimated_cost", precision = 10, scale = 2)
     private BigDecimal estimatedCost;
 
+    @Column(nullable = false)
+    private String category = "OTHER";
+
+    @Column(name = "main_ingredient", nullable = false)
+    private String mainIngredient = "OTHER";
+
+    public String getCategory() { return category; }
+    public String getMainIngredient() { return mainIngredient; }
+
     protected Meal() {}
 
     public Meal(String name, MealType mealType, DietType dietType,
